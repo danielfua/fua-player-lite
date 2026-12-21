@@ -1,0 +1,8 @@
+.deps/
+dist/
+app/node.exe
+app/FuaPlayerLite.exe
+app/fua-native/*.exe
+app/fua-native/*.dll
+app/fua-native/runtime/
+data/
