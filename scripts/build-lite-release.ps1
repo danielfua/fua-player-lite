@@ -8,7 +8,7 @@ $dist=Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist|Out-Null
 & (Join-Path $PSScriptRoot 'build-lite.ps1')
 $compiler='C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-& $compiler /nologo /target:winexe /platform:x64 /reference:System.Windows.Forms.dll ('/win32icon:'+(Join-Path $app 'fua-player-v2.ico')) ('/out:'+(Join-Path $app 'FuaPlayerLite.exe')) (Join-Path $root 'scripts/LiteLauncher.cs')
+& $compiler /nologo /target:winexe /platform:x64 /reference:System.Windows.Forms.dll ('/win32icon:'+(Join-Path $app 'fua-player-v2.ico')) ('/out:'+(Join-Path $app 'FuaPlayerLite.exe')) (Join-Path $root 'scripts/LiteLauncher.cs') (Join-Path $app 'fua-native/FuaFileAssociation.cs')
 if($LASTEXITCODE -ne 0){throw 'Falha no inicializador Lite'}
 & $compiler /nologo /target:exe /platform:x64 ('/out:'+(Join-Path $app 'fua-native\MediaProbe.exe')) (Join-Path $app 'fua-native\MediaProbe.cs')
 if($LASTEXITCODE -ne 0){throw 'Falha no leitor de metadados'}
